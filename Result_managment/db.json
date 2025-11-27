@@ -1,0 +1,50 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Alice Johnson",
+      "age": 20,
+      "major": "Computer Science"
+    },
+    {
+      "id": "2",
+      "name": "Bob Smith",
+      "age": 22,
+      "major": "Mathematics"
+    },
+    {
+      "id": "3",
+      "name": "Charlie Brown",
+      "age": 19,
+      "major": "Physics"
+    },
+    {
+      "id": "b67d",
+      "name": "Parth",
+      "section": "3CB",
+      "marks": "88",
+      "grade": "A"
+    },
+    {
+      "id": "6249",
+      "name": "Parth",
+      "section": "3CA",
+      "marks": "45",
+      "grade": "A"
+    },
+    {
+      "name": "Parth",
+      "section": "3CA",
+      "marks": "84",
+      "grade": "A",
+      "id": "h-Eue9F"
+    },
+    {
+      "name": "Parth",
+      "section": "3CA",
+      "marks": "84",
+      "grade": "A",
+      "id": "lXLWat-"
+    }
+  ]
+}

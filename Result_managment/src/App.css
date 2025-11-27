@@ -1,0 +1,335 @@
+/* =========================================================
+   GLOBAL RESET & VARIABLES
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #4A90E2;
+  --primary-dark: #357ABD;
+  --secondary-color: #FF8A65;
+  --success-color: #43A047;
+  --warning-color: #F9A825;
+  --danger-color: #E53935;
+
+  --background-gradient: linear-gradient(135deg, #6DD5FA 0%, #2980B9 100%);
+  --header-gradient: linear-gradient(135deg, #1C3B70 0%, #355C96 100%);
+  --card-bg: #ffffff;
+  --border-color: #e0e0e0;
+  --light-bg: #f3f6fa;
+
+  --text-primary: #2d3e50;
+  --text-secondary: #6c7a89;
+
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background-gradient);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* =========================================================
+   APP & HEADER
+========================================================= */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: var(--header-gradient);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: auto;
+}
+
+/* =========================================================
+   STATS DASHBOARD (TOTAL STUDENTS / AVERAGE MARKS / TOPPER)
+========================================================= */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 1.8rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.stat-title {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+.btn {
+  padding: 0.7rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(74, 144, 226, 0.3);
+}
+
+/* =========================================================
+   STUDENT LIST TABLE
+========================================================= */
+.student-list-container {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table thead {
+  background: linear-gradient(135deg, #2d3e50, #3e5873);
+  color: white;
+}
+
+.student-table th,
+.student-table td {
+  padding: 1rem 1.2rem;
+}
+
+.student-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.student-table tbody tr:hover {
+  background: var(--light-bg);
+}
+
+.name-cell {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* =========================================================
+   STATUS BADGES & MARKS CIRCLES
+========================================================= */
+.badge {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.marks-circle {
+  width: 48px;
+  height: 48px;
+  background: var(--primary-dark);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+.btn-action {
+  width: 36px;
+  height: 36px;
+  border-radius: 0.4rem;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-view {
+  background: linear-gradient(135deg, #43A047, #2E7D32);
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #4A90E2, #357ABD);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #E53935, #C62828);
+}
+
+/* =========================================================
+   ADD STUDENT FORM
+========================================================= */
+.add-student-container {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  max-width: 700px;
+  margin: auto;
+  margin-top: 2rem;
+}
+
+.form-title {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  border-left: 5px solid var(--primary-color);
+  padding-left: 0.8rem;
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+}
+
+/* =========================================================
+   STUDENT DETAILS (SAME STYLE AS AVERAGE FORMAT)
+========================================================= */
+.student-details-card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+  margin-top: 2rem;
+}
+
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.details-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.details-value {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+}
+
+.details-marks {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--success-color);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-table thead {
+    display: none;
+  }
+
+  .student-table tr {
+    display: block;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+  }
+
+  .student-table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+  }
+}
+
+/* =========================================================
+   LOADING SPINNER
+========================================================= */
+.fa-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
